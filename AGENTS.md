@@ -51,6 +51,14 @@ These instructions apply to the entire repository.
 - After any test session or local smoke run, terminate every process spawned for that session even if the test failed or was interrupted, and clean up transient runtime artifacts left by the session when practical.
 - If verification cannot be run, say so clearly in the final response.
 
+## Developer Workflows and Commands
+
+- Use `./run_local_demo.sh` for the supported local demo path; it repairs `.venv`, installs backend and frontend dependencies, builds and watches the frontend, and starts the backend on port `8000`.
+- For CI-equivalent frontend validation, run `npm install` and `npm run build` from `frontend/`.
+- For CI-equivalent backend validation, install `backend/services/requirements.txt`, then run the targeted suite from `backend/services/`:
+  `pytest tests/test_multitenant_auth.py tests/test_v1_api.py tests/test_v1_closed_loop.py tests/test_gcp_deploy_scripts.py tests/test_github_actions_workflows.py`.
+- For container smoke validation, build from the repository root with `docker build -t kairyxai:local .`; use `docker compose up --build` for the multi-service local baseline. Follow `docs/PORTABLE_DOCKER_DEPLOYMENT_RUNBOOK.md` for required environment settings and health checks.
+
 ## Git Workflow
 
 - Unless the user explicitly says not to commit, the agent should automatically create a git commit after completing the requested changes and passing relevant local verification.
